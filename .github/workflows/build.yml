@@ -24,6 +24,10 @@ jobs:
         distribution: 'temurin'
         cache: maven
         
+    # An empty Maven home forces the wrapper to install Maven instead of reusing a cached distribution
+    - name: Bootstrap Maven Wrapper
+      run: MAVEN_USER_HOME="$(mktemp -d)" ./mvnw -B --version
+      
     - name: Build with Maven
       run: mvn -B clean compile --file pom.xml
       
